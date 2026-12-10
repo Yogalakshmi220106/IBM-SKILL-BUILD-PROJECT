@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield – Security Defence Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ CyberShield</h1>
+  <p>A small toolkit that defends against weak passwords, phishing links and brute-force logins.</p>
+</header>
+<nav>
+  <button class="tab active" data-tab="pw">Password checker</button>
+  <button class="tab" data-tab="url">Phishing URL scanner</button>
+  <button class="tab" data-tab="login">Secure login</button>
+  <button class="tab" data-tab="hash">Hash generator</button>
+</nav>
+<main>
+  <section id="pw" class="panel show">
+    <h2>Check password strength</h2>
+    <input id="pwInput" type="password" placeholder="Type a password">
+    <div class="row"><button onclick="checkPassword()">Check password</button>
+    <button class="ghost" onclick="togglePw()">Show / hide</button></div>
+    <div id="pwResult" class="result"></div>
+  </section>
+  <section id="url" class="panel">
+    <h2>Scan a link for phishing signs</h2>
+    <input id="urlInput" placeholder="e.g. http://free-prize-login.xyz/verify">
+    <div class="row"><button onclick="checkUrl()">Scan link</button></div>
+    <div id="urlResult" class="result"></div>
+  </section>
+  <section id="login" class="panel">
+    <h2>Login with brute-force protection</h2>
+    <p class="hint">Demo account: admin / Secure@123. Three wrong tries locks the account for 30 seconds.</p>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <div class="row"><button onclick="doLogin()">Log in</button></div>
+    <div id="loginResult" class="result"></div>
+  </section>
+  <section id="hash" class="panel">
+    <h2>Generate a hash</h2>
+    <input id="hashInput" placeholder="Text to hash">
+    <div class="row"><button onclick="makeHash()">Generate hash</button></div>
+    <div id="hashResult" class="result"></div>
+  </section>
+  <aside>
+    <div class="row between"><h2>Security log</h2>
+    <div><button class="ghost" onclick="loadLogs()">Refresh</button>
+    <button class="ghost" onclick="clearLogs()">Clear log</button></div></div>
+    <ul id="logList"><li class="empty">No events yet. Use a tool to record one.</li></ul>
+  </aside>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>
